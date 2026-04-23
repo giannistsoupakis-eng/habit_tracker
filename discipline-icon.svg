@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="120" fill="#13211d" />
+  <circle cx="256" cy="256" r="168" fill="#f1dfc7" />
+  <circle cx="256" cy="256" r="138" fill="#c46e34" fill-opacity="0.16" />
+  <text
+    x="256"
+    y="286"
+    text-anchor="middle"
+    font-family="Avenir Next, Segoe UI, sans-serif"
+    font-size="164"
+    font-weight="800"
+    fill="#13211d"
+  >
+    30
+  </text>
+</svg>

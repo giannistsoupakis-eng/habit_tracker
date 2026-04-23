@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#13211d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Reset30" />
+    <meta
+      name="description"
+      content="A one-screen-at-a-time discipline app for 30-day habit building and beyond."
+    />
+    <title>30-Day Discipline Reset</title>
+    <link rel="icon" href="./discipline-icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./discipline-manifest.json" />
+    <link rel="stylesheet" href="./discipline.css" />
+  </head>
+  <body>
+    <main class="app-shell" data-screen="welcome">
+      <header class="topbar">
+        <div class="brand-block">
+          <p class="eyebrow">30-Day Discipline Reset</p>
+          <h1>One period at a time.</h1>
+        </div>
+        <div class="debug-clock" aria-label="Debug clock controls">
+          <span class="small-label">Debug clock</span>
+          <strong id="debug-now">Real time</strong>
+          <div class="debug-actions">
+            <button id="debug-forward" class="text-button" type="button">+3h</button>
+            <button id="debug-reset" class="text-button" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="install-trigger" class="text-button" type="button" hidden>Install</button>
+          <button id="sync-trigger" class="text-button" type="button">Sync</button>
+          <button id="history-trigger" class="text-button" type="button">Progress</button>
+          <button id="export-trigger" class="text-button" type="button">Export</button>
+          <button id="restart-trigger" class="text-button text-button-danger" type="button">
+            Restart
+          </button>
+        </div>
+      </header>
+
+      <section id="screen-welcome" class="screen">
+        <article class="hero-card">
+          <p id="welcome-state" class="status-badge">Ready</p>
+          <div class="hero-grid">
+            <div class="hero-main">
+              <p class="kicker">Welcome Screen</p>
+              <h2 id="welcome-day">Ready to start</h2>
+              <p id="welcome-copy" class="lead">
+                Start the challenge when you are ready to report honestly and build one time period
+                at a time.
+              </p>
+            </div>
+            <div class="hero-stats">
+              <article class="stat-card">
+                <span class="stat-label">Today</span>
+                <strong id="today-percent">Blank</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">This week</span>
+                <strong id="week-percent">Blank</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Current period</span>
+                <strong id="current-period">Morning</strong>
+              </article>
+              <article class="stat-card">
+                <span class="stat-label">Next report</span>
+                <strong id="next-report">Start first</strong>
+              </article>
+            </div>
+          </div>
+          <div class="welcome-footer">
+            <p id="welcome-note" class="subtle">
+              The app always follows the calendar. Missed periods stay editable only for the return
+              day, then they turn blank.
+            </p>
+            <button id="primary-action" class="action-button action-button-large" type="button">
+              Start challenge
+            </button>
+            <div class="welcome-links">
+              <button id="motivate-trigger" class="text-button" type="button">Motivate me</button>
+              <button id="edit-plan-trigger" class="text-button" type="button">Edit plan</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="screen-planner" class="screen screen-hidden">
+        <article class="screen-card">
+          <div class="screen-head">
+            <div>
+              <p class="kicker">Weekly Planning</p>
+              <h2 id="planner-title">Plan week 1</h2>
+            </div>
+            <button id="planner-close" class="text-button" type="button">Back</button>
+          </div>
+
+          <p id="planner-copy" class="subtle">
+            You plan one week at a time. Week 1 needs 1 habit per time period. Week 2 needs 2, and
+            so on until the minimum reaches 5.
+          </p>
+
+          <div id="planner-overview" class="planner-overview"></div>
+
+          <div class="planner-layout">
+            <aside id="planner-sidebar" class="planner-sidebar"></aside>
+
+            <section class="planner-detail">
+              <div class="planner-period-head">
+                <div>
+                  <p class="small-label">Current time period</p>
+                  <h3 id="planner-period-title">Morning</h3>
+                </div>
+                <div class="planner-target">
+                  <span class="small-label">Minimum this week</span>
+                  <strong id="planner-target-count">1</strong>
+                </div>
+              </div>
+
+              <p id="planner-period-copy" class="subtle"></p>
+
+              <div class="selection-summary">
+                <span class="small-label">Selected habits</span>
+                <div id="selected-habits" class="tag-row"></div>
+                <p id="planner-support-note" class="subtle planner-support"></p>
+              </div>
+
+              <div id="preset-options" class="option-grid"></div>
+
+              <section class="planner-extra">
+                <div class="field-row">
+                  <label class="field-label" for="custom-habit-input">Add your own habit</label>
+                  <div class="inline-field">
+                    <input id="custom-habit-input" class="text-input" type="text" />
+                    <button id="add-custom-habit" class="action-button action-button-secondary" type="button">
+                      Add
+                    </button>
+                  </div>
+                </div>
+
+                <div id="suggestion-panel" class="suggestion-panel suggestion-hidden">
+                  <p class="small-label">Easy suggestion</p>
+                  <p id="suggestion-copy" class="suggestion-copy"></p>
+                  <div class="suggestion-actions">
+                    <button id="use-suggestion" class="action-button action-button-secondary" type="button">
+                      Use this
+                    </button>
+                    <button id="next-suggestion" class="text-button" type="button">
+                      Show another
+                    </button>
+                  </div>
+                  <p id="suggestion-warning" class="subtle"></p>
+                </div>
+              </section>
+
+              <div class="planner-actions">
+                <button id="planner-prev" class="action-button action-button-secondary" type="button">
+                  Previous
+                </button>
+                <button id="planner-next" class="action-button" type="button">Next</button>
+                <button id="planner-save" class="action-button action-button-hidden" type="button">
+                  Save week plan
+                </button>
+              </div>
+            </section>
+          </div>
+        </article>
+      </section>
+
+      <section id="screen-report" class="screen screen-hidden">
+        <article class="screen-card">
+          <div class="screen-head">
+            <div>
+              <p class="kicker">Report</p>
+              <h2 id="report-title">Morning of Day 1</h2>
+            </div>
+            <button id="report-close" class="text-button" type="button">Back</button>
+          </div>
+
+          <p id="report-copy" class="subtle">
+            You only report what already happened. Leave items unchecked if they did not happen.
+          </p>
+
+          <div class="report-summary">
+            <article class="summary-card">
+              <span class="small-label">Day</span>
+              <strong id="report-day-label">Day 1</strong>
+            </article>
+            <article class="summary-card">
+              <span class="small-label">Time period</span>
+              <strong id="report-period-label">Morning</strong>
+            </article>
+            <article class="summary-card">
+              <span class="small-label">Result preview</span>
+              <strong id="report-preview">Blank</strong>
+            </article>
+          </div>
+
+          <div id="report-habit-list" class="report-list"></div>
+
+          <label id="night-note-field" class="field-row field-hidden">
+            <span class="field-label">Optional night note</span>
+            <textarea
+              id="night-note"
+              class="text-area"
+              rows="4"
+              placeholder="Feel free to record here what feels difficult today so in a month's time you can see if it still matters."
+            ></textarea>
+          </label>
+
+          <div class="report-actions">
+            <button id="report-save" class="action-button" type="button">Save result</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="screen-backfill" class="screen screen-hidden">
+        <article class="screen-card screen-card-narrow">
+          <p class="kicker">Missing Periods</p>
+          <h2 id="backfill-title">Older time periods are still open today.</h2>
+          <p id="backfill-copy" class="lead"></p>
+          <div class="report-actions">
+            <button id="backfill-continue" class="action-button" type="button">Fill next time period</button>
+            <button id="backfill-skip" class="action-button action-button-secondary" type="button">
+              Leave them for now
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section id="screen-history" class="screen screen-hidden">
+        <article class="screen-card">
+          <div class="screen-head">
+            <div>
+              <p class="kicker">History</p>
+              <h2>Your performance so far</h2>
+            </div>
+            <button id="history-close" class="text-button" type="button">Back</button>
+          </div>
+
+          <div id="history-summary" class="history-summary"></div>
+          <div id="history-list" class="history-list"></div>
+        </article>
+      </section>
+
+      <div id="quote-modal" class="modal modal-hidden" aria-hidden="true">
+        <div class="modal-card">
+          <p id="quote-kicker" class="kicker">Motivate Me</p>
+          <p id="quote-counter" class="quote-counter subtle"></p>
+          <h3 id="quote-text">Quote goes here.</h3>
+          <div class="report-actions">
+            <button id="quote-next" class="action-button action-button-secondary" type="button">
+              Another one
+            </button>
+            <button id="quote-close" class="action-button" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sync-modal" class="modal modal-hidden" aria-hidden="true">
+        <div class="modal-card">
+          <p class="kicker">Optional Sync</p>
+          <h3>Sync with an account</h3>
+          <p class="subtle">
+            This never runs automatically. This device keeps saving locally unless you choose to
+            upload or download.
+          </p>
+          <p class="sync-note">
+            No email or real name is needed. Usernames are only for login, passwords are stored
+            hashed, and account data is touched only when you press an action below.
+            <a class="inline-link" href="./privacy.html" target="_blank" rel="noopener">
+              Read privacy note.
+            </a>
+          </p>
+          <p id="sync-status" class="sync-status subtle"></p>
+
+          <div class="sync-grid">
+            <label class="field-row">
+              <span class="field-label">Username</span>
+              <input id="sync-username" class="text-input" type="text" autocomplete="username" />
+            </label>
+            <label class="field-row">
+              <span class="field-label">Password</span>
+              <input id="sync-password" class="text-input" type="password" autocomplete="current-password" />
+            </label>
+            <label class="field-row">
+              <span class="field-label">New password</span>
+              <input id="sync-new-password" class="text-input" type="password" autocomplete="new-password" />
+            </label>
+          </div>
+
+          <div class="sync-actions">
+            <button id="sync-create" class="action-button action-button-secondary" type="button">
+              Create account
+            </button>
+            <button id="sync-upload" class="action-button" type="button">
+              Upload this device
+            </button>
+            <button id="sync-download" class="action-button action-button-secondary" type="button">
+              Download account
+            </button>
+            <button id="sync-change-password" class="action-button action-button-secondary" type="button">
+              Change password
+            </button>
+            <button id="sync-close" class="text-button" type="button">Close</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./discipline-quotes.js" defer></script>
+    <script src="./discipline.js" defer></script>
+  </body>
+</html>
